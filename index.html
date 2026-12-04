@@ -469,9 +469,9 @@ function renderRes(r){
   const o=$('#ov');o.style.display='block';$('#fcn').style.display='block';drawFc(o,r.v,r.up,r.k);startCD(r.at)}
 function startCD(at){clearInterval(CD.id);const rg=$('#ring'),s=$('#sig');rg.style.display='grid';s.classList.remove('exp');
   const t=()=>{const left=30-(Date.now()-at)/1000;
-    if(left<=0){clearInterval(CD.id);rg.style.setProperty('--d','0%');$('#rt').textContent='0';s.classList.add('exp');
+    if(left<=0){clearInterval(CD.id);rg.style.setProperty('--d','0%');$('#rt').textContent='0';s.classList.add('exp');window.nuSay&&nuSay('Time is up. Next chart');
       $('#conf').textContent='⏱ Sekondii 30 xumurame — chart itti aanu galchi';drop.style.background='#7c5cff33';setTimeout(()=>drop.style.background='',1500);return}
-    rg.style.setProperty('--d',left/30*100+'%');$('#rt').textContent=Math.ceil(left)};
+    rg.style.setProperty('--d',left/30*100+'%');{const n=Math.ceil(left);if($('#rt').textContent!=n){$('#rt').textContent=n;window.nuSay&&nuSay(n)}}};
   t();CD.id=setInterval(t,250)}
 function drawFc(cv,v,up,k){
   const x=cv.getContext('2d'),W=cv.width,H=cv.height,n=v.length,f=Math.max(8,Math.round(n*.3)),tot=n+f;x.clearRect(0,0,W,H);
@@ -635,7 +635,7 @@ main{padding-bottom:120px!important}
 </style>
 <div id="bg"><i></i><i></i><i></i></div>
 <div id="spl"><div class="o"></div><h1 class="logo" style="padding:0">Naol Predicter</h1><p id="spt"></p><button id="ent"></button></div>
-<div id="ctl"><button id="mus" title="Music">🎵</button><button id="snd" title="Sound">🔊</button><button id="lg">EN</button><button id="hp">❓</button></div>
+<div id="ctl"><button id="mus" title="Music">🎵</button><button id="snd" title="Sound">🔊</button><button id="lg">EN</button><button id="hp">❓</button><button id="cv" title="Voice countdown">🗣</button><button id="pl" title="Music">🎧</button></div>
 <div id="tt"></div><button id="orb">🤖</button>
 <div id="ai"><h4><span>🤖 Naol AI<small id="as"></small></span><span><button id="tk" style="padding:5px 9px">🔈</button> <button id="ax" style="padding:5px 9px">✕</button></span></h4><div id="am"></div><div id="ach"></div><div id="af"><input id="ai_in" placeholder="Ask me anything…"><button id="mic">🎤</button><button id="sd">➤</button></div></div>
 <script>
@@ -667,7 +667,7 @@ new MutationObserver(()=>{const c=$("#sig").className;if(c.includes("up"))sfx("u
 const D=[["Chart screenshot galchi","Upload chart screenshot"],["Murtii Naol Predict","Naol Predicter Verdict"],["Seenaa Tilmaamaa","Prediction History"],["Chart balleessi","Remove chart"],["Chart itti aanu","Next chart"],["Xiinxali","Analyze"],["Koodii bot asitti paste godhi","Paste your bot code here"],["Bot haaraa","New bot"],["Bot kana haqi","Delete this bot"],["Koodii Mirkaneessi","Validate code"],["Backtest irratti fayyadami","Use in backtest"],["Saajjata Backtest","Backtest settings"],["Backtest Eegali","Run backtest"],["Bu'aa","Results"],["Madda data","Data source"],["Candle baay'ina","Candle count"],["Balance eegalaa","Starting balance"],["Akkaataa stake","Stake mode"],["Yeroo trade","Trade duration"],["Kallattii","Direction"],["Boqonnaa","Cooldown"],["Daangaa","Limits"],["Seenaa trade","Trade log"],["Bot filadhu","Choose bot"],["Strategy bot kootii fayyadami","Use my strategy bot"],["Upload godhee ofumaan xiinxali","Auto-analyze after upload"],["Fakkii chart asitti buusi, ykn tuqi","Drop a chart image here, or tap"],["ASITTI TUQI","TAP HERE"],["keyboard irraa screenshot (clipboard) filadhu","pick the screenshot from your keyboard clipboard"],["ofumaan predict","auto predict"],["Seenaa haqi","Clear history"],["Candle ol kan agarsiisu","Candle color for UP"],["Amantaa tilmaamaa","Confidence"],["Amma tilmaami","Predict now"],["Dhaabi","Stop"],["Screen share eegali","Start screen share"],["Koodii Bot","Bot Code"]].sort((a,b)=>b[0].length-a[0].length);
 function tr(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest("script,style,#ai,#spl,#tt"))continue;let o=n.__o==null?(n.__o=n.nodeValue):n.__o,v=o;if(lang==="en"){for(const[a,b]of D)v=v.split(a).join(b);if(n.nodeValue!==v)n.nodeValue=v}else if(n.nodeValue!==o&&n.__v===n.nodeValue)n.nodeValue=o;n.__v=n.nodeValue}}
 let tq;new MutationObserver(()=>{if(lang==="en"){clearTimeout(tq);tq=setTimeout(tr,150)}}).observe(document.querySelector("main"),{childList:true,subtree:true});
-function ui(){$("#lg").textContent=lang==="en"?"OM":"EN";$("#snd").textContent=muted?"🔇":"🔊";$("#spt").textContent=L("Smart 30-second chart predictions • free AI assistant • music","Tilmaama chart sekondii 30 • gargaaraa AI bilisaa • muuziqaa");$("#ent").textContent=L("✨ TAP TO ENTER","✨ ITTI GALUUF TUQI");$("#as").textContent=L("Free mode • no API key","Bilisaa • API key hin barbaachisu");$("#ai_in").placeholder=L("Ask me anything about this website…","Waa'ee website kanaa maal iyyuu na gaafadhu…");$("#tk").textContent=talk?"🔊":"🔈";chips();tr()}
+function ui(){$("#lg").textContent=lang==="en"?"OM":"EN";$("#snd").textContent=muted?"🔇":"🔊";if($("#spt")){$("#spt").textContent=L("Smart 30-second chart predictions • free AI assistant • music","Tilmaama chart sekondii 30 • gargaaraa AI bilisaa • muuziqaa");$("#ent").textContent=L("✨ TAP TO ENTER","✨ ITTI GALUUF TUQI")}$("#as").textContent=L("Free mode • no API key","Bilisaa • API key hin barbaachisu");$("#ai_in").placeholder=L("Ask me anything about this website…","Waa'ee website kanaa maal iyyuu na gaafadhu…");$("#tk").textContent=talk?"🔊":"🔈";chips();tr()}
 $("#lg").onclick=()=>{lang=lang==="en"?"om":"en";W("lang",lang);ui();toast(L("Language: English","Afaan: Oromoo"))};
 $("#snd").onclick=()=>{muted=!muted;W("mute",muted);if(MG)MG.gain.value=muted?0:vol;ui()};
 $("#mus").onclick=()=>{if(!AC)boot();sty=(sty+1)%ST.length;W("sty",sty);st=0;play();toast("🎵 "+ST[sty].n)};
@@ -704,8 +704,41 @@ const op=()=>{$("#ai").classList.toggle("o");if(!am.children.length){add("b",L("
 $("#orb").onclick=op;$("#ax").onclick=()=>$("#ai").classList.remove("o");$("#hp").onclick=()=>{if(!$("#ai").classList.contains("o"))op();send(L("How do I start?","Akkamitti eegala?"))};
 $("#tk").onclick=()=>{talk=!talk;W("talk",talk);ui();if(!talk&&window.speechSynthesis)speechSynthesis.cancel()};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)$("#mic").style.display="none";else $("#mic").onclick=()=>{const r=new SR();r.lang="en-US";r.onresult=e=>send(e.results[0][0].transcript);try{r.start();toast("🎤 …")}catch(e){}};
-$("#ent").onclick=()=>{boot();$("#spl").classList.add("x");setTimeout(()=>{$("#spl").remove();if(!S("seen",0)){W("seen",1);op()}},700)};
+let cvOn=S("cv",true),ready=false;window.nuSynth={stop:()=>clearInterval(tm),play:()=>play()};
+window.nuSay=n=>{if(!cvOn||!ready||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(n));u.lang="en-US";u.rate=1.2;speechSynthesis.speak(u)};
+$("#cv").style.opacity=cvOn?1:.45;$("#cv").onclick=()=>{cvOn=!cvOn;W("cv",cvOn);$("#cv").style.opacity=cvOn?1:.45;toast(cvOn?"🗣 Voice countdown ON":"🔇 Voice countdown OFF");if(cvOn)nuSay("Voice on")};
+$("#ent").onclick=()=>{ready=true;boot();$("#spl").classList.add("x");setTimeout(()=>{$("#spl").remove();if(!S("seen",0)){W("seen",1);op()}},700)};
 ui();
+})();
+</script>
+<style>
+button,#orb{animation:none!important}.card:hover{transform:none!important;box-shadow:none!important}.pop{animation:none!important}.logo{animation:none!important;background-position:0 0}
+#bg i{animation-duration:70s!important;opacity:.28}section:not([hidden]){animation-duration:.25s}#spl button{animation:none!important}
+#pp{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;max-height:70vh;overflow:auto;z-index:85;display:none;padding:14px;border-radius:22px;background:#0a1030f5;border:1px solid #ffffff33}#pp.o{display:block}
+#pp h4{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}#pp p{font-size:12px;color:#8d97c4;margin:4px 0}
+#pp a{display:block;padding:9px 12px;margin:5px 0;border-radius:12px;background:#ffffff10;color:#fff;text-decoration:none;font-size:14px}
+.rw{display:flex;gap:6px;align-items:center;margin:5px 0}.rw span{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addm{display:block;text-align:center;padding:12px;margin:10px 0;border:2px dashed #22d3ee;border-radius:14px;cursor:pointer}#ctr{display:flex;gap:8px;justify-content:center}
+</style>
+<div id="pp"><h4>🎧 Music <button id="px" style="padding:5px 9px">✕</button></h4>
+<p>Trending hits - tap to open on YouTube (new tab). I can't bundle copyrighted songs, so add your own mp3 files below and I'll play them inside Naol Predicter.</p>
+<div id="sg"></div>
+<label class="addm">➕ Add my songs (mp3 / m4a)<input type="file" id="mf" accept="audio/*" multiple hidden></label>
+<div id="own"></div><div id="ctr"><button id="pv">⏮</button><button id="pa">▶</button><button id="nx2">⏭</button></div></div>
+<script>
+(()=>{const $=s=>document.querySelector(s),au=new Audio();let list=[],cur=-1,url="";
+const SG=[["Despacito","Luis Fonsi"],["See You Again","Wiz Khalifa ft. Charlie Puth"],["Shape of You","Ed Sheeran"],["Axel F","Crazy Frog"],["Gangnam Style","PSY"],["Uptown Funk","Mark Ronson ft. Bruno Mars"],["Dame Tu Cosita","El Chombo"],["Sugar","Maroon 5"],["Waka Waka","Shakira"],["Counting Stars","OneRepublic"]];
+$("#sg").innerHTML=SG.map(s=>`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+" "+s[1])}">▶ ${s[0]} — ${s[1]}</a>`).join("");
+const save=()=>{try{idb.set("songs",list)}catch(e){}};
+function draw(){const o=$("#own");o.innerHTML="";list.forEach((s,i)=>{const r=document.createElement("div");r.className="rw";const n=document.createElement("span");n.textContent=(i===cur?"🎶 ":"")+s.name;const p=document.createElement("button"),d=document.createElement("button");p.textContent="▶";d.textContent="✕";p.onclick=()=>go(i);d.onclick=()=>{list.splice(i,1);if(cur===i){au.pause();cur=-1}else if(cur>i)cur--;save();draw()};r.append(n,p,d);o.appendChild(r)})}
+function go(i){if(!list.length)return;cur=(i+list.length)%list.length;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(list[cur].blob);au.src=url;au.play().catch(()=>{});window.nuSynth&&nuSynth.stop();$("#pa").textContent="⏸";draw()}
+au.onended=()=>go(cur+1);
+$("#pa").onclick=()=>{if(cur<0)return go(0);if(au.paused){au.play();$("#pa").textContent="⏸";window.nuSynth&&nuSynth.stop()}else{au.pause();$("#pa").textContent="▶"}};
+$("#pv").onclick=()=>go(cur-1);$("#nx2").onclick=()=>go(cur+1);
+$("#mf").onchange=e=>{[...e.target.files].forEach(f=>list.push({name:f.name.replace(/\.[^.]+$/,""),blob:f}));save();draw();if(cur<0)go(0)};
+try{idb.get("songs").then(l=>{if(l&&l.length){list=l;draw()}})}catch(e){}
+$("#pl").onclick=()=>$("#pp").classList.toggle("o");$("#px").onclick=()=>$("#pp").classList.remove("o");
+$("#snd").addEventListener("click",()=>setTimeout(()=>{au.muted=$("#snd").textContent==="🔇"},0));
 })();
 </script>
 </body>
