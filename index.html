@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Naol Predict</title>
+<title>Naol Predicter</title>
 <style>
 :root{--bg:#070b1a;--p:#7c5cff;--c:#22d3ee;--g:#22e39b;--r:#ff4d6d;--t:#e8ecff;--m:#8d97c4}
 *{box-sizing:border-box}
@@ -64,7 +64,7 @@ input[type=range]{width:100%;accent-color:var(--c)}#tl .hr b{min-width:0}canvas{
 <body>
 <header>
   <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <h1>Naol Predict</h1>
+  <h1 class="logo">Naol Predicter</h1>
   <nav>
     <button class="on" data-t="t1">Screenshot</button>
     <button data-t="t2">Koodii Bot</button>
@@ -599,6 +599,114 @@ function tick(){
 function stopL(){clearInterval(L.id);L.id=null}
 $('#lstart').onclick=()=>{hideErr('#e4');stopL();L.cs=gen(120);L.cur=null;L.t0=Date.now();L.w=L.l=0;newPred();if(compile('#e4')){L.id=setInterval(tick,200)}};
 $('#lstop').onclick=stopL;
+</script>
+<style id="ux">
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 700px at 20% 10%,#2a1a6e55,transparent),radial-gradient(900px 600px at 90% 80%,#0e5c7a55,transparent),#070b1a}
+#bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:fl 16s ease-in-out infinite alternate}
+#bg i:nth-child(1){width:340px;height:340px;background:#7c5cff;left:-80px;top:8%}#bg i:nth-child(2){width:300px;height:300px;background:#22d3ee;right:-60px;top:35%;animation-duration:21s}#bg i:nth-child(3){width:280px;height:280px;background:#ff4d9d;left:30%;bottom:-100px;animation-duration:25s}
+@keyframes fl{to{transform:translate(60px,-80px) scale(1.25);filter:blur(70px) hue-rotate(80deg)}}
+@keyframes fu{from{opacity:0;transform:translateY(18px) scale(.98)}}@keyframes sh{to{background-position:200% 0}}@keyframes pp{50%{transform:scale(.92)}}
+body{background:transparent!important}
+.logo{background:linear-gradient(90deg,#7c5cff,#22d3ee,#22e39b,#ff4d9d,#7c5cff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sh 6s linear infinite;padding-right:150px}
+section:not([hidden]){animation:fu .5s cubic-bezier(.2,.8,.2,1)}
+.card{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#0e1430b3!important;border:1px solid #ffffff22!important;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 40px #7c5cff40}
+button{background-image:linear-gradient(135deg,#7c5cff,#22d3ee,#ff4d9d)!important;background-size:250% 250%;animation:sh 8s linear infinite;border:0!important;color:#fff!important;border-radius:14px!important;font-weight:700;transition:transform .15s,box-shadow .25s;box-shadow:0 4px 18px #7c5cff55}
+button:hover{box-shadow:0 6px 26px #22d3ee66;transform:translateY(-1px)}button:active,.pop{animation:pp .25s}
+input,select,textarea{font-size:16px!important;border-radius:12px!important}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(96vw,520px);z-index:50;display:flex!important;gap:6px;padding:6px;border-radius:24px;background:#0b1130dd;backdrop-filter:blur(18px);border:1px solid #ffffff2a;box-shadow:0 10px 40px #000a}
+#dock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px!important;padding:8px 2px!important;box-shadow:none;background-image:none!important;background:#ffffff10!important}
+#dock button.on{background-image:linear-gradient(135deg,#7c5cff,#22d3ee)!important}#dock b{font-size:20px}
+main{padding-bottom:120px!important}
+.rp{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(#fff,#22d3ee88);pointer-events:none;z-index:999;animation:rp .6s ease-out forwards}@keyframes rp{to{transform:scale(14);opacity:0}}
+#spl{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#2a1a6e,#070b1a);transition:opacity .7s,transform .7s}
+#spl.x{opacity:0;transform:scale(1.15);pointer-events:none}#spl h1{font-size:clamp(34px,10vw,64px);margin:0}#spl p{color:#8d97c4;margin:0}
+#spl .o{width:120px;height:120px;border-radius:50%;background:conic-gradient(#7c5cff,#22d3ee,#22e39b,#ff4d9d,#7c5cff);animation:sp 3s linear infinite;display:grid;place-items:center;box-shadow:0 0 60px #7c5cff}
+#spl .o:after{content:"📈";width:100px;height:100px;border-radius:50%;background:#0a1030;display:grid;place-items:center;font-size:46px}@keyframes sp{to{transform:rotate(360deg)}}
+#spl button{font-size:20px;padding:16px 34px;animation:sh 4s linear infinite,pp 2s ease-in-out infinite}
+#ctl{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:60;display:flex;gap:6px}#ctl button{padding:8px 10px;font-size:15px;box-shadow:none}
+#tt{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#0b1130ee;border:1px solid #ffffff33;padding:8px 16px;border-radius:20px;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none;font-size:13px}#tt.s{opacity:1}
+#orb{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;z-index:55;font-size:28px;padding:0;animation:sh 5s linear infinite,bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+#ai{position:fixed;right:10px;left:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;height:min(62vh,520px);z-index:80;display:none;flex-direction:column;border-radius:22px;background:#0a1030f2;border:1px solid #ffffff33;backdrop-filter:blur(20px);box-shadow:0 20px 60px #000c;overflow:hidden}#ai.o{display:flex;animation:fu .35s}
+#ai h4{margin:0;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#7c5cff55,#22d3ee33);font-size:14px}#ai h4 small{display:block;color:#22e39b;font-weight:400}
+#am{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.m{max-width:88%;padding:9px 12px;border-radius:16px;font-size:14px;white-space:pre-line;animation:fu .3s}.m.b{background:#ffffff14;align-self:flex-start}.m.u{background:linear-gradient(135deg,#7c5cff,#22d3ee);align-self:flex-end}
+#ach{display:flex;gap:6px;overflow:auto;padding:4px 10px}#ach button{white-space:nowrap;font-size:12px;padding:6px 10px;box-shadow:none}
+#af{display:flex;gap:6px;padding:8px}#af input{flex:1;margin:0}#af button{padding:8px 12px}
+</style>
+<div id="bg"><i></i><i></i><i></i></div>
+<div id="spl"><div class="o"></div><h1 class="logo" style="padding:0">Naol Predicter</h1><p id="spt"></p><button id="ent"></button></div>
+<div id="ctl"><button id="mus" title="Music">🎵</button><button id="snd" title="Sound">🔊</button><button id="lg">EN</button><button id="hp">❓</button></div>
+<div id="tt"></div><button id="orb">🤖</button>
+<div id="ai"><h4><span>🤖 Naol AI<small id="as"></small></span><span><button id="tk" style="padding:5px 9px">🔈</button> <button id="ax" style="padding:5px 9px">✕</button></span></h4><div id="am"></div><div id="ach"></div><div id="af"><input id="ai_in" placeholder="Ask me anything…"><button id="mic">🎤</button><button id="sd">➤</button></div></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],S=(k,d)=>{try{const v=localStorage.getItem('nu_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},W=(k,v)=>{try{localStorage.setItem('nu_'+k,JSON.stringify(v))}catch(e){}};
+let lang=S('lang','om'),vol=.5,muted=S('mute',false),sty=S('sty',-1),talk=S('talk',false),AC,MG,MU,tm,st=0;
+const ST=[{n:"Chill Waves",b:84,r:57,sc:[0,3,5,7,10],w:"sine"},{n:"Cyber Pulse",b:116,r:52,sc:[0,2,3,7,8],w:"sawtooth"},{n:"Epic Rise",b:100,r:50,sc:[0,2,4,7,9],w:"triangle"},{n:"Zen Garden",b:68,r:60,sc:[0,2,4,7,9],w:"sine"},{n:"Lo-fi Night",b:76,r:55,sc:[0,3,5,7,10],w:"triangle"}];
+const hz=m=>440*Math.pow(2,(m-69)/12),PN=[0,2,4,7,9,12,14,16],L=(en,om)=>lang==="en"?en:om;
+function tone(f,t,d,w,g,o){const x=AC.createOscillator(),a=AC.createGain();x.type=w;x.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+d);x.connect(a);a.connect(o||MG);x.start(t);x.stop(t+d+.05)}
+function step(){if(!AC||AC.state!=="running"||muted)return;const s=ST[sty],t=AC.currentTime+.05,i=st++%32;
+ if(i%4===0)tone(hz(s.r-12+s.sc[(i>>2)%3]),t,.5,s.w,.5,MU);
+ if(Math.random()<.7)tone(hz(s.r+12*((i>>3)%2)+s.sc[(i*3+(i>>3))%5]),t,.28,s.w==="sawtooth"?"square":"sine",.25,MU);
+ if(i%16===0)[0,2,4].forEach(k=>tone(hz(s.r+s.sc[k]),t,2.2,"sine",.12,MU))}
+function play(){clearInterval(tm);if(AC)tm=setInterval(step,30000/ST[sty].b)}
+function sfx(k){if(!AC||muted)return;const t=AC.currentTime;
+ if(k==="click")tone(hz(76+PN[Math.random()*8|0]),t,.12,"sine",.5);
+ else if(k==="open")[0,4,7,12,16,19].forEach((m,i)=>tone(hz(60+m),t+i*.09,.7,"triangle",.45));
+ else if(k==="up")[0,4,7,12].forEach((m,i)=>tone(hz(72+m),t+i*.07,.35,"triangle",.45));
+ else if(k==="down")[12,7,3,0].forEach((m,i)=>tone(hz(60+m),t+i*.07,.35,"triangle",.45))}
+function boot(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MU=AC.createGain();MU.gain.value=.3;MU.connect(MG);MG.connect(AC.destination)}AC.resume();MG.gain.value=vol;if(sty<0)sty=Math.random()*ST.length|0;play();sfx("open")}
+const tt=$("#tt");let ttm;function toast(m){tt.textContent=m;tt.classList.add("s");clearTimeout(ttm);ttm=setTimeout(()=>tt.classList.remove("s"),2200)}
+/* nav dock */
+const nav=$("nav");nav.id="dock";document.body.appendChild(nav);[...nav.children].forEach((b,i)=>{b.innerHTML="<b>"+["📸","🤖","📊","🎥"][i]+"</b><span>"+b.textContent+"</span>"});
+/* click fx */
+document.addEventListener("pointerdown",e=>{const el=e.target.closest("button,select,.drop,label,#pz");if(!el)return;sfx("click");navigator.vibrate&&navigator.vibrate(8);
+ const r=document.createElement("i");r.className="rp";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);setTimeout(()=>r.remove(),650);el.classList.add("pop");setTimeout(()=>el.classList.remove("pop"),260)},true);
+new MutationObserver(()=>{const c=$("#sig").className;if(c.includes("up"))sfx("up");else if(c.includes("dn"))sfx("down")}).observe($("#sig"),{attributes:true,attributeFilter:["class"]});
+/* language */
+const D=[["Chart screenshot galchi","Upload chart screenshot"],["Murtii Naol Predict","Naol Predicter Verdict"],["Seenaa Tilmaamaa","Prediction History"],["Chart balleessi","Remove chart"],["Chart itti aanu","Next chart"],["Xiinxali","Analyze"],["Koodii bot asitti paste godhi","Paste your bot code here"],["Bot haaraa","New bot"],["Bot kana haqi","Delete this bot"],["Koodii Mirkaneessi","Validate code"],["Backtest irratti fayyadami","Use in backtest"],["Saajjata Backtest","Backtest settings"],["Backtest Eegali","Run backtest"],["Bu'aa","Results"],["Madda data","Data source"],["Candle baay'ina","Candle count"],["Balance eegalaa","Starting balance"],["Akkaataa stake","Stake mode"],["Yeroo trade","Trade duration"],["Kallattii","Direction"],["Boqonnaa","Cooldown"],["Daangaa","Limits"],["Seenaa trade","Trade log"],["Bot filadhu","Choose bot"],["Strategy bot kootii fayyadami","Use my strategy bot"],["Upload godhee ofumaan xiinxali","Auto-analyze after upload"],["Fakkii chart asitti buusi, ykn tuqi","Drop a chart image here, or tap"],["ASITTI TUQI","TAP HERE"],["keyboard irraa screenshot (clipboard) filadhu","pick the screenshot from your keyboard clipboard"],["ofumaan predict","auto predict"],["Seenaa haqi","Clear history"],["Candle ol kan agarsiisu","Candle color for UP"],["Amantaa tilmaamaa","Confidence"],["Amma tilmaami","Predict now"],["Dhaabi","Stop"],["Screen share eegali","Start screen share"],["Koodii Bot","Bot Code"]].sort((a,b)=>b[0].length-a[0].length);
+function tr(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest("script,style,#ai,#spl,#tt"))continue;let o=n.__o==null?(n.__o=n.nodeValue):n.__o,v=o;if(lang==="en"){for(const[a,b]of D)v=v.split(a).join(b);if(n.nodeValue!==v)n.nodeValue=v}else if(n.nodeValue!==o&&n.__v===n.nodeValue)n.nodeValue=o;n.__v=n.nodeValue}}
+let tq;new MutationObserver(()=>{if(lang==="en"){clearTimeout(tq);tq=setTimeout(tr,150)}}).observe(document.querySelector("main"),{childList:true,subtree:true});
+function ui(){$("#lg").textContent=lang==="en"?"OM":"EN";$("#snd").textContent=muted?"🔇":"🔊";$("#spt").textContent=L("Smart 30-second chart predictions • free AI assistant • music","Tilmaama chart sekondii 30 • gargaaraa AI bilisaa • muuziqaa");$("#ent").textContent=L("✨ TAP TO ENTER","✨ ITTI GALUUF TUQI");$("#as").textContent=L("Free mode • no API key","Bilisaa • API key hin barbaachisu");$("#ai_in").placeholder=L("Ask me anything about this website…","Waa'ee website kanaa maal iyyuu na gaafadhu…");$("#tk").textContent=talk?"🔊":"🔈";chips();tr()}
+$("#lg").onclick=()=>{lang=lang==="en"?"om":"en";W("lang",lang);ui();toast(L("Language: English","Afaan: Oromoo"))};
+$("#snd").onclick=()=>{muted=!muted;W("mute",muted);if(MG)MG.gain.value=muted?0:vol;ui()};
+$("#mus").onclick=()=>{if(!AC)boot();sty=(sty+1)%ST.length;W("sty",sty);st=0;play();toast("🎵 "+ST[sty].n)};
+/* assistant */
+const KB=[
+[["upload","screenshot","paste","keyboard","clipboard","start","begin","galchi","eegal","copy"],"1) Take a screenshot of the chart.\n2) Tap the dashed TAP HERE box and pick the screenshot from your keyboard clipboard (or tap PASTE / the drop zone to choose from your gallery).\n3) It analyzes instantly and shows UP or DOWN with the reasons.","1) Chart screenshot godhi.\n2) Sanduuqa ASITTI TUQI tuqii keyboard (clipboard) irraa screenshot filadhu, ykn PASTE / galeri filadhu.\n3) Battalumatti xiinxalee UP ykn DOWN sababa wajjin kenna."],
+[["30","second","sekond","timer","countdown","ring","expire"],"The ring counts down exactly 30 seconds from the moment of the prediction. When it hits 0 the signal fades and you should paste the next chart.","Ring'iin yeroo tilmaamni kennamee eegalee sekondii 30 sirrii lakkaa'a. Yoo 0 ta'e signal dukkanaa'a, chart itti aanu galchi."],
+[["why","reason","sababa","explain"],"Under the verdict you see short reasons: the last 5 candles (buyers vs sellers), the recent slope, and the whole-chart trend.","Murtii jalatti sababoota gabaabaa ni argita: candle 5 dhumaa, slope dhiyoo fi trend chart guutuu."],
+[["forecast","imagine","dashed","cuquliis","future","cone"],"The cyan line is the past. The dashed green/red line with the shaded cone is the imagined path for the next 30 seconds.","Sarara cyan = duubatti. Sarara cuquliisaa (cone wajjin) = sekondii 30 itti aanu kan yaadame."],
+[["bot","code","strategy","koodii","javascript"],"Open Bot Code, write function strategy(candles) returning \"UP\", \"DOWN\" or null. Give it a name (or leave blank for auto name). It saves automatically.","Bot Code bani, function strategy(candles) \"UP\"/\"DOWN\"/null deebisu barreessi. Maqaa kenni (ykn dhiisi, ofumaan kennama). Ofumaan save ta'a."],
+[["backtest","balance","stake","martingale","payout","drawdown","profit"],"Backtest builds realistic 30-second candles from 1-second ticks and runs your bot with balance, stake mode, payout, spread, stop-loss and more. Use the Replay slider to watch trades.","Backtest candle 30s tick 1s irraa uumee bot kee balance, stake, payout, spread fi daangaa wajjin yaala. Replay'n trade ilaali."],
+[["live","screen share","capture","desktop"],"Live capture works on desktop Chrome/Edge only: share the broker tab, select the chart area, and it predicts every 30 seconds.","Live capture desktop Chrome/Edge irratti qofa: tab share godhi, chart filadhu, sekondii 30 hunda tilmaama."],
+[["history","seenaa","save","refresh","delete","remove","balleessi","haqi"],"Everything saves automatically: bots, chart, result and history. Only the Remove / Clear buttons delete things.","Hundi ofumaan save ta'a: bot, chart, bu'aa fi seenaa. Button Remove/Haqi qofa balleessa."],
+[["music","sound","mute","volume","muuziq","sagalee","song"],"Tap 🎵 to switch between 5 music styles, 🔊 to mute. Music starts after your first tap (browser rule).","🎵 tuqii muuziqaa 5 jijjiiri, 🔊 tuqii cuqaasi. Muuziqaan tuqaa duraa booda eegala (seera browser)."],
+[["accurate","accuracy","guarantee","sure","risk","sirrii","mirkaneess","win"],"Honest answer: predictions are trend-based and never guaranteed - short-term markets are close to a coin flip. Test your idea in Backtest and never stake money you can't afford to lose.","Dhugaa: tilmaamni trend irratti kan hundaa'e, mirkaneeffamaa miti. Backtest irratti yaali, maallaqa dhabuu hin dandeenye hin kaa'in."],
+[["phone","mobile","bilbila","android","iphone"],"On phones: screenshot, tap TAP HERE, pick it from keyboard. Gboard shows recent screenshots in its clipboard.","Bilbila irratti: screenshot, ASITTI TUQI, keyboard irraa filadhu. Gboard screenshot dhiyoo clipboard keessatti agarsiisa."],
+[["who","what is","about","naol","maali","ati"],"I'm Naol AI, a free built-in helper (no API key). I know this whole website and can also control it: try \"open backtest\", \"change music\" or \"English\".","Ani Naol AI dha, gargaaraa bilisaa (API key hin barbaachisu). Website kana hunda beeka, ajaja iyyuu hojjadha: \"open backtest\", \"change music\", \"English\"."]];
+const CH=[["How do I start?","Akkamitti eegala?"],["What is the 30s ring?","Ring 30s maali?"],["Open Backtest","Open backtest"],["Change music","Change music"]];
+const am=$("#am");function chips(){$("#ach").innerHTML=CH.map(c=>"<button>"+L(c[0],c[1])+"</button>").join("");$$("#ach button").forEach((b,i)=>b.onclick=()=>send(CH[i][lang==="en"?0:1]))}
+function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;am.appendChild(d);am.scrollTop=am.scrollHeight;return d}
+function say(t){if(talk&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\n/g," "));u.lang="en-US";speechSynthesis.speak(u)}}
+function send(q){q=(q||$("#ai_in").value).trim();if(!q)return;$("#ai_in").value="";add("u",q);const l=q.toLowerCase(),acts=[];
+ const tab={screenshot:"t1",bot:"t2",backtest:"t3",live:"t4"};
+ let m=l.match(/(open|go to|show|bani|deemi)\s+(screenshot|bot|backtest|live)/);if(m){window.show&&show(tab[m[2]]);acts.push("✅ "+m[2])}
+ if(/\bunmute\b/.test(l)){muted=false;W("mute",false);if(MG)MG.gain.value=vol;ui();acts.push("🔊")}else if(/\bmute\b/.test(l)){muted=true;W("mute",true);if(MG)MG.gain.value=0;ui();acts.push("🔇")}
+ if(/(change|next|jijjiir).*(music|song|muuziq)/.test(l)){$("#mus").click();acts.push("🎵 "+ST[sty].n)}
+ if(/\benglish\b/.test(l)&&lang!=="en"){$("#lg").click()}else if(/(oromo|oromoo)/.test(l)&&lang!=="om"){$("#lg").click()}
+ if(/^(paste)\b/.test(l)){$("#pb").click()}if(/next chart/.test(l)&&$("#nx")){$("#nx").click();acts.push("✅")}
+ let best=null,bs=0;KB.forEach(k=>{const s=k[0].filter(w=>l.includes(w)).length;if(s>bs){bs=s;best=k}});
+ let r=/^(hi|hello|hey|salaam|akkam|nagaa)/.test(l)?L("Hi! 👋 Ask me anything about Naol Predicter.","Akkam! 👋 Waa'ee Naol Predicter maal iyyuu na gaafadhu."):/thank|galatoom/.test(l)?L("You're welcome! 😊","Rakkoo hin qabu! 😊"):best?best[lang==="en"?1:2]:(acts.length?"":L("I'm not sure yet. Try: upload, 30 seconds, bot code, backtest, music, language or accuracy.","Ammaaf hin beeku. Yaali: upload, sekondii 30, bot, backtest, muuziqaa, afaan, sirrummaa."));
+ if(acts.length)r=(acts.join(" ")+"\n"+r).trim();const d=add("b","…");setTimeout(()=>{d.textContent=r;say(r);am.scrollTop=am.scrollHeight},450)}
+$("#sd").onclick=()=>send();$("#ai_in").onkeydown=e=>{if(e.key==="Enter")send()};
+const op=()=>{$("#ai").classList.toggle("o");if(!am.children.length){add("b",L("Hi! I'm Naol AI 🤖 - free, no API key. Ask me anything about this website, or tap a chip below.","Akkam! Ani Naol AI 🤖 - bilisaa, API key hin barbaachisu. Waa'ee website kanaa maal iyyuu na gaafadhu."));}};
+$("#orb").onclick=op;$("#ax").onclick=()=>$("#ai").classList.remove("o");$("#hp").onclick=()=>{if(!$("#ai").classList.contains("o"))op();send(L("How do I start?","Akkamitti eegala?"))};
+$("#tk").onclick=()=>{talk=!talk;W("talk",talk);ui();if(!talk&&window.speechSynthesis)speechSynthesis.cancel()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)$("#mic").style.display="none";else $("#mic").onclick=()=>{const r=new SR();r.lang="en-US";r.onresult=e=>send(e.results[0][0].transcript);try{r.start();toast("🎤 …")}catch(e){}};
+$("#ent").onclick=()=>{boot();$("#spl").classList.add("x");setTimeout(()=>{$("#spl").remove();if(!S("seen",0)){W("seen",1);op()}},700)};
+ui();
+})();
 </script>
 </body>
 </html>
